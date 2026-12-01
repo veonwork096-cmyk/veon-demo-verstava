@@ -1,0 +1,87 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { nav, school } from "../data/school";
+const main = school.phones[0];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__row">
+    <Logo />
+    <nav id="site-nav" class="site-nav" aria-label="Розділи сторінки" data-nav>
+      <ul class="site-nav__list">
+        {nav.map((item) => <li><a class="site-nav__link" href={item.href} data-nav-link>{item.label}</a></li>)}
+      </ul>
+      <div class="site-nav__actions">
+        <a class="btn btn--primary" href={main.href} data-nav-link>Зателефонувати</a>
+        <a class="btn" href={school.viber} data-nav-link>Написати у Viber</a>
+        <p class="site-nav__phone">{main.display}</p>
+      </div>
+    </nav>
+    <div class="site-header__contact">
+      <a class="site-header__phone" href={main.href}>{main.display}</a>
+      <a class="btn site-header__viber" href={school.viber}>Viber</a>
+      <a class="icon-btn site-header__call" href={main.href} aria-label={`Зателефонувати ${main.display}`}><Icon name="phone" /></a>
+      <button class="icon-btn site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Відкрити меню" data-burger>
+        <Icon name="menu" class="site-header__icon-open" />
+        <Icon name="close" class="site-header__icon-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
+  .site-header__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--header-h); flex-wrap: wrap; }
+  .site-header__contact { display: flex; align-items: center; gap: var(--space-2); }
+  .site-header__phone { display: none; font-weight: 600; text-decoration: none; white-space: nowrap; padding: var(--space-2) var(--space-1); border-radius: var(--radius); font-variant-numeric: tabular-nums; }
+  .site-header__phone:hover { color: var(--color-blue); }
+  .site-header__phone:active { transform: translateY(1px); }
+  .site-header__viber { display: none; min-height: 44px; padding: 0 var(--space-4); }
+  .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: var(--border) solid var(--color-text); border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .icon-btn:hover { background: var(--color-tint); }
+  .icon-btn:active { transform: translateY(1px); }
+  .site-header__call { background: var(--color-accent); }
+  .site-header__call:hover { background: var(--color-accent-hover); }
+  .site-header__burger { display: none; }
+  .site-header__burger :global(.site-header__icon-close) { display: none; }
+  .site-header__burger[aria-expanded="true"] :global(.site-header__icon-open) { display: none; }
+  .site-header__burger[aria-expanded="true"] :global(.site-header__icon-close) { display: block; }
+
+  /* Navigation: without scripts a wrapped row under the logo; with scripts a full-screen menu below 1200px. */
+  .site-nav { order: 3; width: 100%; padding-bottom: var(--space-3); }
+  .site-nav__list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+  .site-nav__link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 600; text-decoration: none; border-radius: var(--radius); white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
+  .site-nav__link:hover { color: var(--color-blue); text-decoration: underline; text-underline-offset: 6px; }
+  .site-nav__link:active { color: var(--color-text); }
+  .site-nav__actions { display: none; }
+
+  :global(.js) .site-header__burger { display: inline-grid; }
+  :global(.js) .site-header__row { flex-wrap: nowrap; gap: var(--space-2); }
+  .site-header__row > :global(.logo) { min-width: 0; }
+  :global(.js) .site-nav {
+    display: none; position: fixed; inset: var(--header-h) 0 0 0; z-index: var(--z-menu);
+    width: auto; padding: var(--space-6) var(--gutter) var(--space-7); background: var(--color-bg);
+    overflow-y: auto; flex-direction: column; justify-content: space-between; gap: var(--space-7);
+  }
+  :global(.js) .site-header[data-open] .site-nav { display: flex; }
+  :global(.js) .site-nav__list { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  :global(.js) .site-nav__list li { border-bottom: 1px solid var(--color-line); }
+  :global(.js) .site-nav__link { width: 100%; min-height: 60px; font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); }
+  :global(.js) .site-nav__actions { display: grid; gap: var(--space-3); }
+  .site-nav__phone { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  @media (min-width: 560px) {
+    .site-header__phone { display: inline-flex; }
+    .site-header__call { display: none; }
+  }
+  @media (min-width: 1200px) {
+    .site-header__row { flex-wrap: nowrap; }
+    .site-header__viber { display: inline-flex; }
+    .site-nav, :global(.js) .site-nav { order: 0; display: block; position: static; width: auto; padding: 0; background: none; overflow: visible; }
+    .site-nav__list, :global(.js) .site-nav__list { flex-direction: row; flex-wrap: nowrap; gap: var(--space-6); }
+    :global(.js) .site-nav__list li { border: 0; }
+    :global(.js) .site-nav__link { width: auto; min-height: 44px; font-family: var(--font-body); font-weight: 600; font-size: var(--text-sm); }
+    .site-nav__actions, :global(.js) .site-nav__actions { display: none; }
+    :global(.js) .site-header__burger { display: none; }
+  }
+</style>

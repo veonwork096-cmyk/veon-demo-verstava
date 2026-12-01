@@ -1,0 +1,36 @@
+---
+const terms = [
+  { title: "Оплата частинами", text: "Суму можна розбити на кілька платежів, деталі пояснить менеджер." },
+  { title: "Безготівкова оплата", text: "Платити можна без готівки." },
+  { title: "Індивідуальні заняття", text: "Практика наодинці з інструктором." },
+  { title: "Супровід на іспит у ТСЦ МВС", text: "Школа супроводжує учнів на іспити в сервісному центрі МВС." },
+];
+---
+<section id="terms" class="terms section" aria-labelledby="terms-title">
+  <div class="container">
+    <h2 id="terms-title" class="h2">Умови навчання</h2>
+    <ul class="terms__list">
+      {terms.map((t) => (
+        <li class="terms__item">
+          <h3 class="terms__title">{t.title}</h3>
+          <p class="terms__text">{t.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="terms__rating" data-rec="R-007">Рейтинг 4,8 з 200 відгуків на top20.ua (станом на грудень 2026)</p>
+  </div>
+</section>
+
+<style>
+  .terms__list { list-style: none; margin-top: var(--space-7); display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--border) solid var(--color-text); }
+  .terms__item { display: grid; gap: var(--space-3); align-content: start; padding-block: var(--space-6); border-bottom: 1px solid var(--color-line); }
+  .terms__title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-statement); line-height: var(--lh-head); }
+  .terms__text { color: var(--color-muted); max-width: 40ch; }
+  .terms__rating { margin-top: var(--space-5); font-size: var(--text-sm); color: var(--color-muted); }
+
+  @media (min-width: 768px) {
+    .terms__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+    .terms__item { padding-block: var(--space-7); }
+    .terms__item:nth-child(even) { padding-left: var(--space-6); border-left: 1px solid var(--color-line); }
+  }
+</style>

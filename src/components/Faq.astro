@@ -1,0 +1,63 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { school, FUTURE_NOTE } from "../data/school";
+const main = school.phones[0];
+const items = [
+  { q: "Скільки триває навчання?", a: "Курс категорії B триває 2,5 місяці: теорія і практичне водіння." },
+  { q: "Чи можна платити частинами?", a: "Так, є оплата частинами і безготівкова оплата. Деталі пояснить менеджер." },
+  { q: "Чи можна вчити теорію онлайн?", a: "Так, теорію можна проходити онлайн у ZOOM, 24/7. Практичне водіння проходить з інструктором на авто школи." },
+  { q: "На якій коробці передач можна вчитися?", a: "У школі є обидва варіанти: механіка і автомат." },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+};
+---
+<section id="faq" class="faq section" data-rec="SEO-R007" aria-labelledby="faq-title">
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="container faq__grid">
+    <div class="faq__head">
+      <h2 id="faq-title" class="h2">Питання</h2>
+      <p class="muted">Не знайшли відповіді? Менеджер відповість телефоном.</p>
+      <a class="btn" href={main.href}>Зателефонувати</a>
+      <FutureLink note={FUTURE_NOTE}>Усі питання</FutureLink>
+    </div>
+    <div class="faq__list">
+      {items.map((item, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary class="faq__q">
+            <span>{item.q}</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq__a">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid { display: grid; gap: var(--space-7); }
+  .faq__head { display: grid; gap: var(--space-4); justify-items: start; align-content: start; }
+  .faq__list { border-top: var(--border) solid var(--color-text); }
+  .faq__item { border-bottom: 1px solid var(--color-line); }
+  .faq__q { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: 72px; padding-block: var(--space-4); cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); line-height: 1.2; border-radius: 2px; transition: color var(--dur-fast) var(--ease-out); }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q:hover { color: var(--color-blue); }
+  .faq__q:active { color: var(--color-text); }
+  .faq__sign { position: relative; flex: none; width: 24px; height: 24px; transition: transform var(--dur-fast) var(--ease-out); }
+  .faq__sign::before, .faq__sign::after { content: ""; position: absolute; left: 2px; top: 11px; width: 20px; height: 2px; background: currentColor; }
+  .faq__sign::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__sign { transform: rotate(45deg); }
+  .faq__a { padding-bottom: var(--space-5); max-width: 60ch; color: var(--color-muted); }
+
+  @media (min-width: 1024px) {
+    .faq__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+    .faq__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+    .faq__list { grid-column: 6 / span 7; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq__sign { transition: none; }
+  }
+</style>

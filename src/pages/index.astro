@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Formats from "../components/Formats.astro";
+import Locations from "../components/Locations.astro";
+import Route from "../components/Route.astro";
+import Terms from "../components/Terms.astro";
+import Fleet from "../components/Fleet.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { schemaOrg } from "../data/school";
+import "../styles/ui.css";
+import "../styles/motion.css";
+
+const title = "Автошкола у Львові: категорія B, 4 класи | Верстава";
+const description = "Курс водіння категорії B у Львові за 2,5 місяці: теорія в 4 класах або онлайн, практика на механіці чи автоматі, супровід на іспит. Телефон і Viber.";
+---
+<Base lang="uk" title={title} description={description} rec="R-005,SEO-R010">
+  <script type="application/ld+json" slot="head" data-rec="R-012" set:html={JSON.stringify(schemaOrg)} />
+  <Header slot="header" />
+  <Hero />
+  <Formats />
+  <Locations />
+  <Route />
+  <Terms />
+  <Fleet />
+  <Faq />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+
+<script src="../scripts/ui.ts"></script>

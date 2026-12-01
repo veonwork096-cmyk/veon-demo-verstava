@@ -1,0 +1,66 @@
+---
+import { school } from "../data/school";
+const main = school.phones[0];
+---
+<section id="hero" data-rec="R-001,SEO-R001,GA-R003,GA-R004,S-MA-R003,R-005" class="hero" aria-label="Перший екран">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 class="hero__title">Автошкола у Львові: категорія&nbsp;B за 2,5&nbsp;місяці</h1>
+      <p class="hero__lede">Теорія в 4 класах у Львові або онлайн у ZOOM, практика на механіці чи автоматі, супровід на іспит у ТСЦ МВС.</p>
+    </div>
+    <div class="hero__sign" data-reveal style="--reveal-delay:120ms">
+      <div class="hero__action">
+        <a class="hero__number" href={main.href}>{main.display}</a>
+        <a class="btn btn--primary hero__call" href={main.href} data-rec="R-009">Зателефонувати</a>
+        <a class="btn hero__viber" href={school.viber}>Написати у Viber</a>
+      </div>
+    </div>
+    <p class="hero__note">Вартість і найближчий набір назвемо телефоном або у Viber. Є оплата частинами.</p>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-6) var(--space-7); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .hero__title { font-family: var(--font-display); font-weight: 800; font-size: var(--text-display); line-height: 1.04; letter-spacing: -0.01em; max-width: 15ch; }
+  .hero__lede { margin-top: var(--space-4); max-width: 46ch; font-size: var(--text-md); color: var(--color-muted); }
+  .hero__action { display: grid; gap: var(--space-3); }
+  .hero__number { order: 3; justify-self: center; font-weight: 600; font-size: var(--text-md); text-decoration: none; font-variant-numeric: tabular-nums; padding: var(--space-2); border-radius: var(--radius); }
+  .hero__number:hover { color: var(--color-blue); }
+  .hero__note { font-size: var(--text-sm); color: var(--color-muted); max-width: 40ch; }
+
+  /* 1440: H1 on the left, the "main road" sign carrying the number and both buttons on the right. */
+  @media (min-width: 1024px) {
+    .hero { padding-block: var(--space-7); min-height: min(calc(100svh - var(--header-h)), 820px); display: grid; align-items: center; }
+    :global(#formats) { padding-top: var(--space-7); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5) var(--gap-columns); align-items: center; }
+    .hero__text { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+    .hero__lede { margin-top: var(--space-6); }
+    .hero__sign {
+      grid-column: 8 / span 5; grid-row: 1; justify-self: center;
+      position: relative; display: grid; place-items: center;
+      width: var(--sign-size); max-width: 100%; aspect-ratio: 1; isolation: isolate;
+    }
+    .hero__sign::before {
+      content: ""; position: absolute; width: 70.71%; aspect-ratio: 1; z-index: -1;
+      background: var(--color-accent); border: var(--border) solid var(--color-text); border-radius: var(--radius);
+      box-shadow: inset 0 0 0 14px var(--color-surface), inset 0 0 0 16px var(--color-text);
+      transform: rotate(45deg);
+    }
+    .hero__action { justify-items: center; gap: var(--space-3); transform: translateY(8px); }
+    .hero__number { order: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); padding: 0 var(--space-2); color: var(--color-accent-ink); }
+    .hero__number:hover { color: var(--color-accent-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .hero__call { background: var(--color-text); color: var(--color-surface); min-width: 260px; }
+    .hero__call::before { background: var(--color-accent); }
+    .hero__call:hover { background: var(--color-blue); }
+    .hero__viber { background: transparent; min-width: 220px; }
+    .hero__viber:hover { background: var(--color-accent-hover); }
+    .hero__sign :focus-visible { outline-color: var(--color-text); }
+    .hero__note { grid-column: 8 / span 5; grid-row: 2; justify-self: center; text-align: center; max-width: 36ch; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .hero__sign { --sign-size: 420px; }
+    .hero__call { min-width: 230px; }
+    .hero__viber { min-width: 200px; }
+  }
+</style>

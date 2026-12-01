@@ -1,0 +1,32 @@
+---
+// Client's own mark (static.tildacdn.net …/IMG_2606-removebg-pr.png, C-021), trimmed; the name is set in type beside it.
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const src = (f: string): string => `${base}${f}`;
+---
+<a href="#top" class:list={["logo", cls]} aria-label="Автошкола «Верстава», на початок сторінки">
+  <picture>
+    <source type="image/webp" srcset={`${src("verstava-mark-96.webp")} 1x, ${src("verstava-mark-192.webp")} 2x`} />
+    <img class="logo__mark" src={src("verstava-mark-96.png")} srcset={`${src("verstava-mark-96.png")} 1x, ${src("verstava-mark-192.png")} 2x`} width="120" height="96" alt="" />
+  </picture>
+  <span class="logo__text" aria-hidden="true">
+    <span class="logo__name">Верстава</span>
+    <span class="logo__place">автошкола, Львів</span>
+  </span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--color-text); min-height: 44px; border-radius: var(--radius); }
+  .logo__mark { width: 50px; height: 40px; }
+  .logo__text { display: flex; flex-direction: column; line-height: 1.05; }
+  .logo__name { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
+  .logo__place { font-size: var(--text-sm); color: var(--color-muted); }
+  .logo:hover .logo__name { color: var(--color-blue); }
+  .logo:active { transform: translateY(1px); }
+  @media (max-width: 359px) {
+    .logo { gap: var(--space-2); }
+    .logo__mark { width: 40px; height: 32px; }
+    .logo__place { font-size: .8125rem; }
+  }
+</style>

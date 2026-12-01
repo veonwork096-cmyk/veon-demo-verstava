@@ -1,0 +1,95 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { school, FUTURE_NOTE } from "../data/school";
+const main = school.phones[0];
+const forks = [
+  {
+    title: "Теорія",
+    options: [
+      { name: "У класі", text: "4 класи: Сихів, Центр, р-н Чорновола", more: "Програма теорії" },
+      { name: "Онлайн у ZOOM", text: "24/7, з будь-якого району", more: "Як проходить онлайн" },
+    ],
+    note: "",
+  },
+  {
+    title: "Практика",
+    options: [
+      { name: "Механіка", text: "Механічна коробка передач", more: "" },
+      { name: "Автомат", text: "Автоматична коробка передач", more: "" },
+    ],
+    note: "Є індивідуальні заняття з інструктором.",
+  },
+];
+---
+<section id="formats" class="formats" data-rec="R-003" aria-labelledby="formats-title">
+  <div class="container">
+    <div class="formats__head">
+      <h2 id="formats-title" class="h2">Оберіть, як вчитися</h2>
+      <p class="lead">Курс складається з теорії і практики. У кожної частини свій вибір.</p>
+    </div>
+
+    <div class="formats__forks">
+      {forks.map((fork, i) => (
+        <article class="fork" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+          <h3 class="fork__title">{fork.title}</h3>
+          <ul class="fork__options">
+            {fork.options.map((o) => (
+              <li class="fork__option">
+                <p class="fork__name">{o.name}</p>
+                <p class="fork__text">{o.text}</p>
+                {o.more && <FutureLink note={FUTURE_NOTE} class="fork__more">{o.more}</FutureLink>}
+              </li>
+            ))}
+          </ul>
+          {fork.note && (
+            <p class="fork__note">
+              {fork.note} <FutureLink note={FUTURE_NOTE} class="fork__more">Про практичне водіння</FutureLink>
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div class="formats__foot">
+      <p class="formats__groups">Групи: ранкова, денна, вечірня, вихідного дня.</p>
+      <div class="formats__price">
+        <p class="muted">Вартість залежить від формату й коробки передач. Назвемо її телефоном.</p>
+        <a class="btn btn--primary" href={main.href}>Дізнатися вартість</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .formats { padding-top: var(--section-gap-l); }
+  .formats__head { display: grid; gap: var(--space-4); max-width: 720px; }
+  .formats__forks { margin-top: var(--space-7); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+
+  /* A fork: the part of the course on top, a T-junction of two 2px ink lines, two options below. */
+  .fork { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-5) var(--space-5) var(--space-5); }
+  .fork__title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); line-height: var(--lh-head); padding-bottom: var(--space-4); border-bottom: var(--border) solid var(--color-text); }
+  .fork__options { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .fork__option { display: grid; align-content: start; gap: var(--space-2); padding-block: var(--space-5); }
+  .fork__option + .fork__option { border-top: 1px solid var(--color-line); }
+  .fork__name { font-family: var(--font-display); font-weight: 800; font-size: var(--text-statement); line-height: var(--lh-head); overflow-wrap: break-word; min-width: 0; }
+  .fork__text { color: var(--color-muted); }
+  .fork__note { padding-top: var(--space-4); border-top: 1px solid var(--color-line); display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-4); }
+  .fork :global(.fork__more) { justify-self: start; }
+
+  .formats__foot { margin-top: var(--space-7); display: grid; gap: var(--space-5); }
+  .formats__groups { font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); line-height: 1.25; max-width: 24ch; }
+  .formats__price { display: grid; gap: var(--space-4); justify-items: start; max-width: 44ch; }
+
+  @media (min-width: 768px) {
+    .fork { padding: var(--space-6); }
+    .fork__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fork__option { padding: var(--space-6) var(--space-5) var(--space-5) 0; }
+    .fork__option + .fork__option { border-top: 0; border-left: var(--border) solid var(--color-text); padding-left: var(--space-5); }
+  }
+  @media (min-width: 1024px) {
+    .formats__forks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+    .formats__foot { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: end; }
+    .formats__groups { grid-column: 1 / span 6; }
+    .formats__price { grid-column: 7 / span 6; }
+  }
+</style>

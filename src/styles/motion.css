@@ -1,0 +1,28 @@
+/* Motion from design/concept.md, section "Рух". Hidden start states live only under .js (set in Base.astro);
+   without scripts and with prefers-reduced-motion everything is visible and still. Only transform and opacity. */
+
+/* 1. The "main road" sign settles on the first screen (desktop only; phones have no sign). */
+.js .hero__sign[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+@media (min-width: 1024px) {
+  .js .hero__sign[data-reveal]:not(.is-visible) { opacity: 0; transform: scale(.94); }
+}
+
+/* 2. The road in "route" is laid, then the stops appear in order. */
+.js .route__map[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+.js .route__map[data-reveal]:not(.is-visible) .route__stop::before { transform: scaleY(0); }
+.js .route__map[data-reveal]:not(.is-visible) .route__stop,
+.js .route__map[data-reveal]:not(.is-visible) .route__span { opacity: 0; }
+.route__line { transition: transform 900ms var(--ease-out); }
+.route__stop, .route__span { transition: opacity 400ms var(--ease-out); transition-delay: calc(200ms + var(--i, 0) * 120ms); }
+.route__span { --i: 4; }
+@media (min-width: 1024px) {
+  .js .route__map[data-reveal]:not(.is-visible) .route__line { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero__sign[data-reveal]:not(.is-visible),
+  .js .route__map[data-reveal]:not(.is-visible) .route__line,
+  .js .route__map[data-reveal]:not(.is-visible) .route__stop::before { opacity: 1; transform: none; }
+  .js .route__map[data-reveal]:not(.is-visible) .route__stop,
+  .js .route__map[data-reveal]:not(.is-visible) .route__span { opacity: 1; }
+}

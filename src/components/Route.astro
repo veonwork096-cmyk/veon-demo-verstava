@@ -1,0 +1,83 @@
+---
+import { school } from "../data/school";
+const main = school.phones[0];
+const stops = [
+  { title: "Запис", text: "Телефоном або у Viber" },
+  { title: "Теорія", text: "У класі або онлайн у ZOOM" },
+  { title: "Практика", text: "Механіка або автомат, з інструктором" },
+  { title: "Іспит у ТСЦ МВС", text: "Із супроводом школи" },
+];
+---
+<section id="route" class="route section" aria-labelledby="route-title">
+  <div class="container">
+    <h2 id="route-title" class="h2 route__title">Як отримати посвідчення</h2>
+
+    <div class="route__map" data-reveal>
+      <p class="route__span"><span>2,5 місяці теорії і практики</span></p>
+      <div class="route__road">
+      <ol class="route__stops">
+        {stops.map((s, i) => (
+          <li class="route__stop" style={`--i:${i}`}>
+            <span class="route__dot" aria-hidden="true"></span>
+            <h3 class="route__name">{s.title}</h3>
+            <p class="route__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <span class="route__line" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="route__foot">
+      <div class="route__docs">
+        <h3 class="route__docs-title">Що взяти на запис</h3>
+        <ul class="route__docs-list">
+          {school.documents.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+      <a class="btn btn--primary route__cta" href={main.href}>Записатися телефоном</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .route__map { position: relative; margin-top: var(--space-7); }
+  .route__span { display: inline-block; margin-bottom: var(--space-5); padding: var(--space-1) var(--space-3); border: var(--border) solid var(--color-text); border-radius: var(--radius); font-weight: 600; }
+  .route__stops { list-style: none; display: grid; gap: var(--space-6); position: relative; z-index: 1; }
+  .route__stop { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--space-4); row-gap: var(--space-1); align-items: center; }
+  .route__dot { grid-row: 1 / span 2; align-self: start; width: 32px; height: 32px; border-radius: 50%; background: var(--color-surface); border: 6px solid var(--color-text); position: relative; z-index: 1; }
+  .route__stop:last-child .route__dot { background: var(--color-text); }
+  .route__name { font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); line-height: var(--lh-head); }
+  .route__text { grid-column: 2; color: var(--color-muted); }
+  /* Vertical road on phones: a segment from each stop down to the next. */
+  .route__road { position: relative; }
+  .route__line { display: none; }
+  .route__stop { position: relative; }
+  .route__stop:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 32px; bottom: calc(-1 * var(--space-6)); width: 6px; background: var(--color-text); transform-origin: top; transition: transform 400ms var(--ease-out); transition-delay: calc(var(--i, 0) * 150ms); }
+
+  .route__foot { margin-top: var(--space-8); display: grid; gap: var(--space-6); }
+  .route__docs { display: grid; gap: var(--space-4); }
+  .route__docs-title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); line-height: var(--lh-head); }
+  .route__docs-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-line); }
+  .route__docs-list li { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--color-line); font-weight: 600; }
+  .route__cta { justify-self: start; }
+
+  /* Desktop: one horizontal road, four stops, the course length marked over theory and practice. */
+  @media (min-width: 1024px) {
+    .route__map { padding-top: var(--space-9); }
+    .route__span { position: absolute; top: 0; left: calc(25% + 20px); width: 50%; margin: 0; padding: 0 0 var(--space-4); border: 0; border-radius: 0; text-align: center; }
+    .route__span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; border: var(--border) solid var(--color-text); border-bottom: 0; }
+    .route__stops { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .route__stop { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); padding-right: var(--space-6); align-items: start; }
+    .route__dot { grid-row: auto; margin-bottom: var(--space-3); width: 40px; height: 40px; border-width: 8px; }
+    .route__text { grid-column: 1; }
+    .route__stop:not(:last-child)::before { display: none; }
+    .route__line { display: block; position: absolute; left: 20px; width: 75%; height: 8px; top: 16px; background: var(--color-text); transform-origin: left; border-radius: 4px; }
+    .route__foot { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: end; }
+    .route__docs { grid-column: 1 / span 8; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+    .route__docs-title { grid-column: 1 / span 3; }
+    .route__docs-list { grid-column: 4 / span 5; }
+    .route__cta { grid-column: 10 / span 3; justify-self: end; }
+  }
+
+</style>

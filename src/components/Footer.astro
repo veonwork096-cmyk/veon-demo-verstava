@@ -1,0 +1,62 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, school, FUTURE_NOTE } from "../data/school";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo />
+      <p class="site-footer__motto">Навчайся! Керуй! Подорожуй!</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи сторінки (футер)">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__contact">
+      {school.phones.map((p) => <a href={p.href}>{p.display}</a>)}
+      <a href={`mailto:${school.email}`}>{school.email}</a>
+    </div>
+    <div class="site-footer__social" data-rec="R-011,S-R003">
+      {school.socials.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© 2026 Автошкола «Верстава»</p>
+    <div class="site-footer__future">
+      <FutureLink note={FUTURE_NOTE}>Ціни і оплата</FutureLink>
+      <FutureLink note={FUTURE_NOTE}>Політика конфіденційності</FutureLink>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--color-line); padding-block: var(--space-8) var(--space-6); font-size: var(--text-sm); }
+  .site-footer__grid { display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer__brand, .site-footer__contact { grid-column: 1 / -1; }
+  .site-footer__brand { display: grid; gap: var(--space-3); justify-items: start; }
+  .site-footer__motto { color: var(--color-muted); }
+  .site-footer ul { list-style: none; }
+  .site-footer__nav ul, .site-footer__contact, .site-footer__social { display: grid; align-content: start; }
+  .site-footer a:not(.logo) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border-radius: 2px; white-space: nowrap; }
+  .site-footer a:not(.logo):hover { color: var(--color-blue); text-decoration: underline; text-underline-offset: 4px; }
+  .site-footer a:not(.logo):active { color: var(--color-text); }
+  .site-footer__contact a { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .site-footer__bottom { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); color: var(--color-muted); }
+  .site-footer__future { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+  .site-footer__future :global(.future-link__note) { left: 0; transform: translate(0, -4px); }
+  .site-footer__future :global(.future-link:hover .future-link__note),
+  .site-footer__future :global(.future-link:focus-visible .future-link__note) { transform: translate(0, 0); }
+
+  @media (min-width: 640px) {
+    .site-footer__brand, .site-footer__contact { grid-column: auto; }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+    .site-footer__brand { grid-column: 1 / span 4; }
+    .site-footer__nav { grid-column: 5 / span 3; }
+    .site-footer__contact { grid-column: 8 / span 3; }
+    .site-footer__social { grid-column: 11 / span 2; }
+  }
+</style>
